@@ -10,6 +10,18 @@ units.month = units.day * 30;
 units.year = units.day * 365;
 
 const regexp = /(second|minute|hour|day|week|month|year)s?/;
+const article = /^an?$/;
+
+// numbered.parse() returns 0 for anything it cannot parse, which is
+// indistinguishable from a genuine zero, so only trust 0 when the words say so.
+const parseWords = words => {
+  if (article.test(words)) {
+    return 1;
+  }
+
+  const number = numbered.parse(words);
+  return number === 0 && !/\bzero\b/.test(words) ? Number.NaN : number;
+};
 
 const humanInterval = time => {
   if (!time || typeof time === 'number') {
@@ -32,7 +44,7 @@ const humanInterval = time => {
     if (matchedNumber.length > 0) {
       number = Number.parseFloat(matchedNumber);
       if (Number.isNaN(number)) {
-        number = numbered.parse(matchedNumber);
+        number = parseWords(matchedNumber);
       }
     }
 
