@@ -123,3 +123,5 @@ test('Understands mixed time expressions with singulars', macro, ['one minute an
 test('Understands 2 digit english numbers', macro, 'thirty three seconds', 33 * units.second);
 test('Understands mix units + multi digit english numbers', macro, 'hundred and three seconds and twelve minutes', (103 * units.second) + (12 * units.minute));
 test('Understands hyphenated numbers', macro, 'three hundred and twenty-five seconds', (325 * units.second));
+test('Understands thousands', macro, 'one thousand seconds', 1000 * units.second);
+test('Keeps thousand while removing conjunctions', macro, 'two thousand five hundred and one seconds and two minutes', (2501 * units.second) + (2 * units.minute));
