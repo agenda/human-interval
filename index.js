@@ -18,7 +18,7 @@ const humanInterval = time => {
 
   let result = Number.NaN;
 
-  time = time.replace(/([^a-z\d.-]|and)+/g, ' ');
+  time = time.replace(/([^a-z\d.-]|\band\b)+/g, ' ');
 
   for (;;) {
     const match = time.match(regexp);
